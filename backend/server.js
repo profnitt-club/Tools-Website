@@ -24,6 +24,7 @@ app.use("/api/contacts", require("./routes/contacts.route"));
 app.use("/api/news", require("./routes/news.route"));
 app.use("/api/insights", require("./routes/insights.route"));
 app.use("/api/indices", require("./routes/indices.route"));
+app.use("/api/dhan", require("./routes/dhan.route"));
 
 // Health check
 app.get("/api/health", (req, res) => {

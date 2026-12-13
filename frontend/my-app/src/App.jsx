@@ -22,6 +22,7 @@ import StrategyForm from './pages/admin/StrategyForm';
 import ToolsList from './pages/admin/ToolsList';
 import ToolForm from './pages/admin/ToolForm';
 import ContactsList from './pages/admin/ContactsList';
+import DhanApi from './pages/admin/DhanApi';
 
 function App() {
   const [count, setCount] = useState(0)
@@ -59,6 +60,7 @@ function App() {
           <Route path="projects/new" element={<ProjectForm />} />
           <Route path="projects/edit/:id" element={<ProjectForm />} />
           <Route path="contacts" element={<ContactsList />} />
+          <Route path="dhan-api" element={<DhanApi />} />
         </Route>
       </Routes>
     </AuthProvider>
