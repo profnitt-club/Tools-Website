@@ -6,6 +6,7 @@ Required environment variables (set these in Vercel project settings):
 - JWT_SECRET: secret for signing JWTs
 - PORT: optional (Vercel sets its own port)
 - NEWS_API_URL, INSIGHTS_API_URL, INDICES_API_URL: optional external APIs for fetcher
+- DHAN_CLIENT_ID, DHAN_PIN, DHAN_TOTP_SECRET, DHAN_TOKEN_ENC_KEY, CRON_SECRET: Dhan token API. Set for **Production only**. Setup steps are in [`DHAN_API.md`](../DHAN_API.md)
 
 Notes and recommendations:
 

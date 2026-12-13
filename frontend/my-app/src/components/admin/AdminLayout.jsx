@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { NavLink, Outlet, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import { FaBolt, FaWrench, FaEnvelope, FaTachometerAlt, FaSignOutAlt, FaBars, FaTimes } from 'react-icons/fa';
+import { FaBolt, FaWrench, FaEnvelope, FaKey, FaTachometerAlt, FaSignOutAlt, FaBars, FaTimes } from 'react-icons/fa';
 import logo from '../../assets/logo.png';
 
 export default function AdminLayout() {
@@ -92,6 +92,10 @@ export default function AdminLayout() {
           <NavLink to="/admin/contacts" className={linkClasses}>
             <FaEnvelope className="text-lg" />
             Contacts
+          </NavLink>
+          <NavLink to="/admin/dhan-api" className={linkClasses}>
+            <FaKey className="text-lg" />
+            Dhan API
           </NavLink>
         </nav>
 

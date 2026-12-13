@@ -170,6 +170,34 @@ async function initDB() {
       );
     `;
 
+    // Dhan token API: a single shared token row, and one API key per member/project
+    await sql`
+      CREATE TABLE IF NOT EXISTS dhan_token (
+        id INT PRIMARY KEY CHECK (id = 1),
+        token_encrypted TEXT,
+        expires_at TIMESTAMPTZ,
+        generated_at TIMESTAMPTZ,
+        refresh_started_at TIMESTAMPTZ,
+        last_error TEXT,
+        last_error_at TIMESTAMPTZ,
+        failure_count INT NOT NULL DEFAULT 0
+      );
+    `;
+    await sql`INSERT INTO dhan_token (id) VALUES (1) ON CONFLICT (id) DO NOTHING;`;
+
+    await sql`
+      CREATE TABLE IF NOT EXISTS dhan_api_keys (
+        id SERIAL PRIMARY KEY,
+        name VARCHAR(100) NOT NULL,
+        key_prefix VARCHAR(20) NOT NULL,
+        key_hash CHAR(64) UNIQUE NOT NULL,
+        created_by VARCHAR(100),
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        last_used_at TIMESTAMPTZ,
+        revoked_at TIMESTAMPTZ
+      );
+    `;
+
     console.log('Database tables initialized successfully');
   } catch (err) {
     console.error('Error initializing database tables:', err.message);
