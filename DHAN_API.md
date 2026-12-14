@@ -1,7 +1,5 @@
 # Dhan Token API: guide for admins and team members
 
-> **Status: not live yet.** The API and admin page are built but not deployed.
-
 Your project no longer needs someone to send it a new Dhan token every day. The ProfNITT backend generates one each morning, and your project fetches it with an API key.
 
 ## How it works
